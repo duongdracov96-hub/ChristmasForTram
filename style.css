@@ -1,0 +1,453 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: radial-gradient(circle at top, #244b50, #071b20 75%);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.scene {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 35px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.scene.active {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: sceneIn 0.8s ease;
+}
+
+@keyframes sceneIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 55px);
+    margin: 18px 0;
+    color: #ffe2e9;
+}
+
+h2 {
+    margin: 15px 0;
+}
+
+p {
+    line-height: 1.7;
+}
+
+.tag {
+    color: #ffd5a0;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+.next-btn, .back-btn {
+    padding: 12px 22px;
+    border-radius: 30px;
+    margin: 20px 6px 0;
+    font-size: 15px;
+}
+
+.next-btn {
+    background: #f5b6c9;
+    color: #421d2b;
+}
+
+.back-btn {
+    background: #ffffff20;
+    color: white;
+    border: 1px solid #ffffff55;
+}
+
+/* CẢNH 1 */
+.hero {
+    max-width: 700px;
+}
+
+.tree-img {
+    display: block;
+    width: min(75vw, 320px);
+    height: 300px;
+    object-fit: contain;
+    margin: 20px auto;
+    filter: drop-shadow(0 0 25px #b9f5d855);
+}
+
+/* CẢNH 2 */
+.gift-section {
+    max-width: 800px;
+}
+
+.gifts {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin: 40px auto;
+}
+
+.gift {
+    background: #ffffff12;
+    border: 1px solid #ffffff40;
+    border-radius: 18px;
+    padding: 20px 10px;
+    font-size: 42px;
+    color: white;
+}
+
+.gift span {
+    display: block;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* POPUP */
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000b;
+    z-index: 20;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.popup.show {
+    display: flex;
+}
+
+.popup-content {
+    background: #17383c;
+    border: 1px solid #f5b6c9;
+    border-radius: 20px;
+    padding: 40px 25px;
+    max-width: 400px;
+    width: 100%;
+    position: relative;
+    animation: sceneIn 0.4s ease;
+}
+
+.close-btn {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    color: white;
+    background: transparent;
+    font-size: 28px;
+}
+
+/* CẢNH 3 */
+.letter-section {
+    max-width: 650px;
+}
+
+.envelope {
+    width: 240px;
+    height: 150px;
+    background: #f5b6c9;
+    color: #542338;
+    margin: 35px auto;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 10px 35px #0005;
+}
+
+.envelope-heart {
+    font-size: 38px;
+}
+
+.letter-content {
+    display: none;
+    max-width: 500px;
+    padding: 30px;
+    margin: 20px auto;
+    background: #fff1e8;
+    color: #542338;
+    border-radius: 15px;
+    animation: sceneIn 0.7s ease;
+}
+
+.letter-content.show {
+    display: block;
+}
+
+.letter-content p {
+    margin: 15px 0;
+}
+
+/* CẢNH 4 */
+.meter-section {
+    max-width: 600px;
+}
+
+.heart-meter {
+    width: 180px;
+    margin: 25px auto;
+    animation: heartbeat 1.5s infinite;
+}
+
+.heart-meter svg {
+    width: 100%;
+    filter: drop-shadow(0 0 20px #ff477e88);
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+#love-count {
+    font-size: 55px;
+    color: #ffb3ca;
+}
+
+/* CẢNH 5 - CINEMATIC */
+.cinema-section {
+    width: 100%;
+    max-width: 1000px;
+}
+
+.cinema-stage {
+    width: min(90vw, 850px);
+    height: min(65vh, 520px);
+    min-height: 350px;
+    margin: 25px auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #09191d;
+    perspective: 1000px;
+    isolation: isolate;
+}
+
+.cinema-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    opacity: 0;
+    filter: blur(18px) brightness(0.35);
+    transform: scale(1.15);
+    animation: backgroundFocus 36s infinite;
+}
+
+.cinema-bg:nth-child(1) { animation-delay: 0s; }
+.cinema-bg:nth-child(2) { animation-delay: 6s; }
+.cinema-bg:nth-child(3) { animation-delay: 12s; }
+.cinema-bg:nth-child(4) { animation-delay: 18s; }
+.cinema-bg:nth-child(5) { animation-delay: 24s; }
+.cinema-bg:nth-child(6) { animation-delay: 30s; }
+
+@keyframes backgroundFocus {
+    0%, 5% {
+        opacity: 0;
+        filter: blur(18px) brightness(0.35);
+    }
+    12%, 16% {
+        opacity: 1;
+        filter: blur(0) brightness(0.8);
+    }
+    22%, 100% {
+        opacity: 0;
+        filter: blur(18px) brightness(0.35);
+    }
+}
+
+.photo-track {
+    position: absolute;
+    inset: 0;
+}
+
+.cinema-photo {
+    position: absolute;
+    width: 34%;
+    height: 48%;
+    object-fit: cover;
+    border: 5px solid white;
+    border-radius: 7px;
+    box-shadow: 0 15px 45px #0009;
+    opacity: 0;
+    top: 50%;
+    left: 50%;
+    animation: photoJourney 36s infinite;
+}
+
+.cinema-photo:nth-child(1) {
+    --x: -115%;
+    --y: -55%;
+    --r: -8deg;
+    animation-delay: 0s;
+}
+
+.cinema-photo:nth-child(2) {
+    --x: 15%;
+    --y: -65%;
+    --r: 7deg;
+    animation-delay: 6s;
+}
+
+.cinema-photo:nth-child(3) {
+    --x: -110%;
+    --y: 15%;
+    --r: 6deg;
+    animation-delay: 12s;
+}
+
+.cinema-photo:nth-child(4) {
+    --x: 15%;
+    --y: 10%;
+    --r: -7deg;
+    animation-delay: 18s;
+}
+
+.cinema-photo:nth-child(5) {
+    --x: -55%;
+    --y: -90%;
+    --r: 5deg;
+    animation-delay: 24s;
+}
+
+.cinema-photo:nth-child(6) {
+    --x: -45%;
+    --y: 30%;
+    --r: -5deg;
+    animation-delay: 30s;
+}
+
+@keyframes photoJourney {
+    0%, 2% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(0.8);
+    }
+    5% {
+        opacity: 1;
+        transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1);
+    }
+    12% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(0) scale(2.3);
+    }
+    16% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(0) scale(2.3);
+    }
+    19%, 100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(0) scale(2.6);
+    }
+}
+
+.cinema-caption {
+    position: absolute;
+    bottom: 25px;
+    left: 10px;
+    right: 10px;
+    font-size: clamp(16px, 3vw, 25px);
+    color: white;
+    text-shadow: 0 2px 10px black;
+    opacity: 0;
+    animation: captionAppear 36s infinite;
+    animation-delay: 34s;
+}
+
+@keyframes captionAppear {
+    0%, 5% { opacity: 0; transform: translateY(15px); }
+    10%, 100% { opacity: 1; transform: translateY(0); }
+}
+
+.cinema-ending {
+    color: #ffd5e1;
+    font-style: italic;
+    margin: 15px;
+}
+
+/* TUYẾT */
+#snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.snowflake {
+    position: absolute;
+    top: -15px;
+    color: white;
+    opacity: 0.8;
+    animation: snowfall linear forwards;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) translateX(40px);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .gifts {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gift {
+        font-size: 32px;
+        padding: 15px 5px;
+    }
+
+    .cinema-stage {
+        min-height: 320px;
+    }
+
+    .cinema-photo {
+        width: 42%;
+        height: 45%;
+    }
+}
+#music-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 30;
+    background: #f5b6c9;
+    color: #542338;
+    border: 1px solid #ffffff80;
+    border-radius: 30px;
+    padding: 11px 17px;
+    font-size: 13px;
+    box-shadow: 0 4px 15px #0004;
+}
+
+#music-btn:hover {
+    transform: scale(1.08);
+}

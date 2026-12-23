@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas For Tram ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="snow"></div>
+<audio id="bg-music" loop>
+    <source src="music/christmas.mp3" type="audio/mpeg">
+</audio>
+
+<button id="music-btn" onclick="toggleMusic()">▶ Bật nhạc 🎵</button>
+    <!-- CẢNH 1 -->
+    <section class="scene active" id="scene-1">
+        <div class="hero">
+            <div class="tag">MERRY CHRISTMAS ✨</div>
+            <h1>To My Favorite Person</h1>
+            <p>Một mùa Giáng Sinh nữa lại đến...</p>
+
+            <img class="tree-img" src="images/tree.jpg" alt="Christmas Tree">
+
+            <h2>24.12.2026 ❤️</h2>
+            <p>Our first anniversary</p>
+
+            <button class="next-btn" onclick="nextScene()">
+                Bắt đầu hành trình →
+            </button>
+        </div>
+    </section>
+
+    <!-- CẢNH 2 -->
+    <section class="scene" id="scene-2">
+        <div class="gift-section">
+            <p class="tag">A LITTLE SURPRISE</p>
+            <h1>Five Little Gifts 🎁</h1>
+            <p>Chọn từng hộp quà để khám phá nhé!</p>
+
+            <div class="gifts">
+                <button class="gift" onclick="openGift(1)">🎁<span>Gift 01</span></button>
+                <button class="gift" onclick="openGift(2)">🎁<span>Gift 02</span></button>
+                <button class="gift" onclick="openGift(3)">🎁<span>Gift 03</span></button>
+                <button class="gift" onclick="openGift(4)">🎁<span>Gift 04</span></button>
+                <button class="gift" onclick="openGift(5)">🎁<span>Gift 05</span></button>
+            </div>
+
+            <button class="back-btn" onclick="prevScene()">← Quay lại</button>
+            <button class="next-btn" onclick="nextScene()">Tiếp theo →</button>
+        </div>
+    </section>
+
+    <!-- CẢNH 3 -->
+    <section class="scene" id="scene-3">
+        <div class="letter-section">
+            <p class="tag">A LETTER FOR YOU 💌</p>
+            <h1>Something I Want To Say</h1>
+
+            <div class="envelope" onclick="openLetter()">
+                <div class="envelope-heart">❤️</div>
+                <p>Click to open</p>
+            </div>
+
+            <div class="letter-content" id="letter-content">
+                <h2>Dear Trâm ❤️</h2>
+                <p>
+                    Một năm qua có rất nhiều kỷ niệm.
+                    Có những lúc vui vẻ cũng có những lúc
+                    chúng mình chưa hiểu nhau.
+                    Nhưng anh vẫn trân trọng từng khoảnh khắc
+                    được ở bên em.
+                </p>
+                <p>Chúc em một mùa Giáng Sinh thật vui vẻ!</p>
+                <p>From someone who loves you ❤️</p>
+            </div>
+
+            <button class="back-btn" onclick="prevScene()">← Quay lại</button>
+            <button class="next-btn" onclick="nextScene()">Tiếp theo →</button>
+        </div>
+    </section>
+
+    <!-- CẢNH 4 -->
+    <section class="scene" id="scene-4">
+        <div class="meter-section">
+            <p class="tag">OUR JOURNEY ❤️</p>
+            <h1>Every Day With You</h1>
+
+            <div class="heart-meter">
+                <svg viewBox="0 0 200 180">
+                    <path d="M100 165 C-35 70 20 -10 100 45 C180 -10 235 70 100 165Z"
+                          fill="#ff477e"/>
+                </svg>
+            </div>
+
+            <h2><span id="love-count">1</span> DAYS</h2>
+            <h3>24/12/2026</h3>
+            <p>And counting... 💗</p>
+
+            <button class="back-btn" onclick="prevScene()">← Quay lại</button>
+            <button class="next-btn" onclick="nextScene()">
+                Món quà cuối cùng →
+            </button>
+        </div>
+    </section>
+
+    <!-- CẢNH 5: ALBUM 6 ẢNH -->
+    <section class="scene" id="scene-5">
+        <div class="cinema-section">
+            <p class="tag">OUR MEMORIES ✨</p>
+            <h1>Six Little Memories</h1>
+
+            <div class="cinema-stage" id="cinema-stage">
+
+                <img class="cinema-bg" src="images/album1.webp">
+                <img class="cinema-bg" src="images/album2.webp">
+                <img class="cinema-bg" src="images/album3.webp">
+                <img class="cinema-bg" src="images/album4.webp">
+                <img class="cinema-bg" src="images/album5.webp">
+                <img class="cinema-bg" src="images/album6.webp">
+
+                <div class="photo-track">
+                    <img src="images/album1.webp" class="cinema-photo">
+                    <img src="images/album2.webp" class="cinema-photo">
+                    <img src="images/album3.webp" class="cinema-photo">
+                    <img src="images/album4.webp" class="cinema-photo">
+                    <img src="images/album5.webp" class="cinema-photo">
+                    <img src="images/album6.webp" class="cinema-photo">
+                </div>
+
+                <div class="cinema-caption" id="cinema-caption">
+                    Every moment with you is special ❤️
+                </div>
+            </div>
+
+            <p class="cinema-ending">
+                And I hope we can make many more memories together.
+            </p>
+
+            <button class="next-btn" onclick="replayCinema()">Xem lại ❤️</button>
+            <button class="back-btn" onclick="prevScene()">← Quay lại</button>
+        </div>
+    </section>
+
+    <!-- POPUP QUÀ -->
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <button class="close-btn" onclick="closeGift()">×</button>
+            <h2 id="popup-title"></h2>
+            <p id="popup-message"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
